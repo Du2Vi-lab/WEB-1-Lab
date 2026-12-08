@@ -772,13 +772,17 @@ footer{
 /*---------------Брейкпоинты---------*/ 
 @media (max-width: 1024px) {
     .screens {
-        opacity: 0.3;
-        right: -80px;
+        opacity: 0.25;
+        right: -100px;
     }
 
     .full-development-cylce .container,
     .projects-i-teka .case_block {
         gap: 32px;
+    }
+
+    .projects-i-teka .case_block > img {
+        max-width: 420px;
     }
 
     .stages-list {
@@ -811,8 +815,13 @@ footer{
     }
 }
 
+/* 2. Планшеты (до 768px) */
 @media (max-width: 768px) {
-    .header {
+    body {
+        padding-top: 10px;
+    }
+
+    header {
         top: 10px;
         padding: 15px;
         margin-bottom: 20px;
@@ -833,6 +842,10 @@ footer{
         justify-content: center;
     }
 
+    .header-contacts a {
+        margin-right: 0;
+    }
+
     .screens {
         display: none;
     }
@@ -841,16 +854,34 @@ footer{
         margin: 20px 0;
     }
 
+    .main-introduction {
+        margin-top: 20px;
+        margin-bottom: 30px;
+    }
+
     .button-submit,
     .discuss-text {
         max-width: 100%;
     }
 
-    section {
+    .full-development-cylce,
+    .development-introduction,
+    .projects-i-teka,
+    .discuss-project,
+    .app-development-stages,
+    .our-team,
+    .book-section {
         padding: 50px 0;
     }
 
-    h2, .faq-title {
+    .full-development-cylce h2,
+    .development-introduction h2,
+    .projects-i-teka h2,
+    .discuss-text h2,
+    .app-development-stages h2,
+    .our-team h2,
+    .book-section h2,
+    .faq-title {
         font-size: 28px;
         margin-bottom: 24px;
     }
@@ -865,14 +896,14 @@ footer{
         gap: 24px;
     }
 
-    .full-development-cylce .nav_block,
+    .full-development-cylce .navigaion-dev-cycle,
     .book-section .book-form button {
         grid-column: 1;
         grid-row: auto;
         justify-self: stretch;
     }
 
-    .industry_list {
+    .dev-list {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -881,7 +912,7 @@ footer{
         max-width: 100%;
     }
 
-    .projects-i-teka .case_tabs .more_projects_btn {
+    .projects-i-teka .projects-list .more-projects-button {
         margin-left: 0;
     }
 
@@ -891,19 +922,47 @@ footer{
         padding: 24px;
         text-align: center;
     }
+
+    .footer-division h2,
+    .footer-quote {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
 }
 
+/* 3. Мобильные телефоны (до 425px) */
 @media (max-width: 425px) {
     .container {
         width: calc(100% - 24px);
     }
 
-    h1, h2, .faq-title {
+    h1 {
         font-size: 24px;
     }
 
-    .industry_list {
+    .full-development-cylce h2,
+    .development-introduction h2,
+    .projects-i-teka h2,
+    .discuss-text h2,
+    .app-development-stages h2,
+    .our-team h2,
+    .book-section h2,
+    .faq-title {
+        font-size: 24px;
+    }
+
+    .dev-list {
         grid-template-columns: 1fr;
+    }
+
+    .projects-i-teka .stats,
+    .our-team .stats {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .projects-i-teka .download_buttons {
+        flex-wrap: wrap;
     }
 
     .discuss-form label {
@@ -914,7 +973,11 @@ footer{
         padding: 20px;
     }
 
-    .stage_content p {
-        max-width: 100%;
+    .stage-number {
+        height: 150px;
+    }
+
+    footer {
+        padding: 20px 12px;
     }
 }
