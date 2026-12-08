@@ -2,16 +2,15 @@
 @use "./fonts.css";
 @use "./utils.css";
 
-// ----------- ПЕРЕМЕННЫЕ (Variables) -----------
-$bg-body: #ecf7f8;
+/**/
 $bg-white: #ffffff;
-$bg-footer: #0f182c;
+$bg-dark-blue: #0f182c;
 
-$primary-blue: #1f3f68;
-$link-blue: #356ead;
+$primary-blue: #3264ee;
+$link-blue: #3264ee;
 $btn-blue: #3264ee;
 
-$text-dark: #333232;
+$text-dark: #333333;
 $text-input: #333333;
 $text-muted: #838282;
 $border-light: #e0e0e0;
@@ -23,7 +22,7 @@ $bp-tablet: 1024px;
 $bp-mobile: 768px;
 $bp-small: 425px;
 
-// ----------- МИКСИНЫ (Mixins) -----------
+/**/
 @mixin flex-center($justify: center, $gap: 0) {
     display: flex;
     align-items: center;
@@ -39,7 +38,7 @@ $bp-small: 425px;
     height: $size;
 }
 
-/* Обрезает хвост картинок снизу и справа, убирает лишний скролл */
+/**/
 .page-wrapper {
     position: relative;
     overflow: clip;
@@ -53,8 +52,6 @@ $bp-small: 425px;
         padding: 15px;
     }
 }
-
-/* Единый контейнер для всего контента */
 .container {
     max-width: $container-max;
     width: 100%;
@@ -65,9 +62,8 @@ $bp-small: 425px;
 /*
 Стили по 3-й лабе
 */
-
 body {
-    background: $bg-body;
+    background: $bg-white;
     background-image: url("../img/20220316194338_1.jpg");
 
     background-repeat: no-repeat;
@@ -307,7 +303,7 @@ main {
 
 /*-----------ПОДВАЛ----------*/
 footer {
-    background: $bg-footer;
+    background: $bg-dark-blue;
     border-radius: $radius-main;
     /* margin-top: auto; */
     /* margin: 40px; отступы вертикальные и горизонтальные */

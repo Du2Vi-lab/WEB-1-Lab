@@ -2,20 +2,10 @@
 @import "./fonts.css";
 @import "./utils.css";
 
-/* Обрезает хвост картинок снизу и справа, убирает лишний скролл */
-.page-wrapper {
-    position: relative;
-    overflow: clip;
-
-    padding: 30px 20px 40px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
 /* Единый контейнер для всего контента */
 .container {
     max-width: 1200px;
-    width: 100%;
+    width: calc(100% - 40px);
     margin-left: auto;
     margin-right: auto;
 }
@@ -25,7 +15,7 @@
 */
 
 body{
-    background: #ecf7f8;
+    background: #dbdbdb;
     background-image: url("../img/20220316194338_1.jpg");
 
     background-repeat: no-repeat;
@@ -53,7 +43,7 @@ header{
     width: auto;
 
     top: 40px; /*верхний отступ*/
-    z-index: 100; /*">" - НАД двиг.картинками, "<" - под*/
+    z-index: 10; /*">" - НАД двиг.картинками, "<" - под*/
 
     /*вниз вправо плотность цвет*/
     box-shadow: 0 5px 5px rgba(0, 0, 0, 0.35);
@@ -63,14 +53,12 @@ header{
     align-items: center; /*в 1 строке все эл-ты по середине*/
     justify-content: space-around; /*строка разделена на 3 части*/
 
-    /*text-decoration: none; почему-то не работает*/
-    color: #1F3F68; /*А это работает только на надпись IT WEBSITE*/
-    
+    color: #3264ee;
 }
 /*Ссылки на др. страницы*/
 .header-division nav ul a { /*обращаюсь к надписям*/
     text-decoration: none;
-    color: #333232;
+    color: #333333;
 }
 .header-division nav ul { /*структура*/
     display: flex;
@@ -89,33 +77,25 @@ header{
 .phone-image, .email-image, 
 .adress-image, .file-image,
 .logo-image { /*Значки телефона и письма*/
-    width: 20px;
+    width: auto;
     height: 20px;
 }
 
 /*-----------ОСНОВА-----------*/
 main {
-    position: relative; /* Привязывает .screens к границам контейнера */
-    margin-bottom: 40px;
+    position: relative; /* Привязывает .scresens к границам контейнера */
+    margin-bottom: 0px;
     flex: 1;
 }
-
 .blue-text{
-    color: #1F3F68;
+    color: #3264ee;
 }
 .main-division{
     margin: 40px;
 
     position: relative;
-    z-index: 9;
-    /* display: flex;
-    gap: 20px;
-    text-decoration: none;
-    justify-content: space-around; */
-
-    /* background-image: url('../img/WEB1_wallpapers.jpg'); */
+    z-index: 10;
 }
-
 .main-introduction{
     margin-top: 50px;
     max-width: 600px;
@@ -128,7 +108,6 @@ main {
     padding: 40px 30px;
     margin-bottom: 50px;
 }
-
 .leave-contacts-form form {
     display: flex;
     align-items: flex-end;
@@ -138,46 +117,625 @@ main {
     display: flex;
     flex-direction: column;
 }
-
 .form-input {
     border: none;
     border-bottom: 1px solid #e0e0e0;
-    outline: none; /* Удаляет контур при клике (фокусе) */
+    outline: none;
     padding: 10px 0;
-
-    /* font-size: 20px; */ /*из-за увел.-я шрифта оно вылезает за пределы рамки*/
-    color: #333333;            /* Цвет текста */
 }
 .button-submit {
     background: #3264ee;
     color: #FFFFFF;
     border-radius: 15px;
     border: none; /*без рамки у кнопки*/
-    
     font-size: 16px;
     text-align: center;
-
     padding: 15px 20px;
     max-width: 140px;
-
     cursor: pointer;
 }
+/*ДВИЖ.КАРТИНКИ*/
+.screens {
+    top: -350px;
+    right: -20px;
+    display: flex;
+    rotate: calc(-12deg);
+    position: absolute;
+    z-index: -1;
+}
+.screens img:first-child {
+    width: 340px; 
+    animation: moveUp 5s ease-in-out infinite alternate;
+}
+.screens img:last-child {
+    width: 200px; 
+    animation: moveDown 5s ease-in-out infinite alternate;
+}
+@keyframes moveUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10%); }
+}
+@keyframes moveDown {
+    from { transform: translateY(-10%); }
+    to { transform: translateY(0); }
+}
+
+/*-------Full development cycle-----------*/
+.full-development-cylce {
+    background-color: #FFFFFF;
+    padding: 80px 0;
+}
+/* Сетка контейнера: левая колонка под текст/стек, правая под навигацию */
+.full-development-cylce .container { /*верхний левый блок*/
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    column-gap: 80px;
+    align-items: start;
+}
+.full-development-cylce h2 {
+    font-size: 35px;
+    margin: 0 0 16px 0;
+}
+.full-development-cylce .languages { /*нижний левый (языки)*/
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 480px;
+}
+.full-development-cylce .text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #707070;
+    margin: 0 2px;
+}
+
+/* Правая колонка с навигацией (занимает обе строки по высоте) */
+.full-development-cylce .navigaion-dev-cycle {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-top: 8px;
+}
+.full-development-cylce .navigaion-dev-cycle a { /*ссылки*/
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #000000;
+    text-decoration: none;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid transparent;
+}
+/* стрелочка > */
+.full-development-cylce .navigaion-dev-cycle a span {
+    color: #3264ee;
+    font-size: 20px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+.full-development-cylce .navigaion-dev-cycle a:hover {
+    font-weight: 750;
+    border-bottom-color: #3264ee;
+}
+
+
+
+/*--------Developed more than 100 projects in 15 industries--------*/
+/* Основной фон секции и внутренние отступы */
+.development-introduction {
+    /* background-color: #FFFFFF; */
+    padding: 80px 20px;
+    background-color: #f3f3f3;
+    max-width: 1200px;
+    padding: 0 20px;
+    margin: 0 auto;
+}
+
+/* Главный заголовок секции */
+.development-introduction h2 {
+    padding: 20px 0;
+    font-size: 38px;
+    margin: 0 20px 48px 0;
+}
+.dev-list { /*Сетка из 3-х колонок*/
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 32px;
+}
+.dev-list span { /*иконки с текстом*/
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.dev-list span img {
+    width: 42px;
+    height: 42px;
+    padding: 12px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    object-fit: contain;
+    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+}
+
+
+
+/*-----------Проекты и I-TEKA------------*/
+/* Основная секция на светло-сером фоне */
+.projects-i-teka {
+    background-color: #f3f3f3;
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.projects-i-teka h2 { /*заголовок*/
+    font-size: 38px;
+    margin: 0 0 20px 0;
+}
+.projects-i-teka p { /*подзаголовок*/
+    margin: 0 0 40px 0;
+}
+
+/* Панель навигации по проектам (табы) */
+.projects-i-teka .projects-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px;
+    margin-bottom: 48px;
+}
+.projects-i-teka .projects-list a {
+    font-size: 16px;
+    font-weight: 500;
+    color: #000000;
+    text-decoration: none;
+    padding-bottom: 6px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+.projects-i-teka .projects-list .more-projects-button { /*кнопка*/
+    margin-left: auto;
+    background-color: #3264ee;
+    color: #FFFFFF;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+.projects-i-teka .projects-list a:first-child,
+.projects-i-teka .projects-list a:hover {
+    font-weight: 750;
+    border-bottom-color: #3264ee;
+}
+
+.projects-i-teka .case_block {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 60px;
+    align-items: center;
+}
+
+/* Внутренняя сетка левой колонки, чтобы выстроить страну и индустрию в один ряд */
+.projects-i-teka .case_block > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* Заголовок кейса */
+.projects-i-teka .case_block h3 {
+    width: 100%;
+    font-size: 32px;
+    font-weight: 750;
+    color: #161c24;
+    margin: 0 0 20px 0;
+}
+
+/* Описание проекта */
+.projects-i-teka .case_block > div > p:first-of-type {
+    width: 100%;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #454f5b;
+    margin: 0 0 24px 0;
+}
+
+/* Перечисление этапов / технологий */
+.projects-i-teka .case_block .enums {
+    width: 100%;
+    font-size: 15px;
+    color: #454f5b;
+    margin: 0 0 24px 0;
+}
+
+.projects-i-teka .case_block .enums span {
+    color: #3b6ef6;
+    margin: 0 4px;
+}
+
+/* Локация (Kazakhstan) и индустрия (Medicine) в одну строку */
+.projects-i-teka .case_block > div > p:nth-of-type(3),
+.projects-i-teka .case_block > div > p:nth-of-type(4) {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #161c24;
+    margin: 0 28px 32px 0;
+}
+
+/* Иконки локации и медицины */
+.projects-i-teka .case_block > div > p:nth-of-type(3) img,
+.projects-i-teka .case_block > div > p:nth-of-type(4) img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* Блок статистики (400% и +200 000) */
+.projects-i-teka .stats {
+    width: 100%;
+    display: flex;
+    gap: 48px;
+    margin-bottom: 32px;
+}
+
+.projects-i-teka .stats strong {
+    display: flex;
+    flex-direction: column;
+    font-size: 24px;
+    font-weight: 750;
+    color: #161c24;
+}
+
+.projects-i-teka .stats small {
+    font-size: 13px;
+    font-weight: 400;
+    color: #637381;
+    margin-top: 6px;
+}
+
+/* Кнопки скачивания App Store и Google Play */
+.projects-i-teka .download_buttons {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.projects-i-teka .download_buttons img {
+    height: 44px;
+    width: auto;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.projects-i-teka .download_buttons img:hover {
+    opacity: 0.85;
+}
+
+/* Изображение мокапа телефонов справа */
+.projects-i-teka .case_block > img {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    justify-self: end;
+    object-fit: contain;
+}
+
+
+
+
+/*------Lets discuss------*/
+/* Синий фон секции */
+.discuss-project {
+    background: #3b6ef6;
+    padding: 80px 0;
+    color: #FFFFFF;
+}
+.discuss-project .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+.discuss-text {
+    max-width: 370px;
+}
+.discuss-text h2 {
+    font-size: 38px;
+    font-weight: 750;
+    margin: 0 0 16px 0;
+}
+.discuss-text p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+    opacity: 0.9;
+}
+.discuss-form { /*форма*/
+    background: #FFFFFF;
+    color: #000000;
+    border-radius: 15px;
+    padding: 36px 40px;
+}
+.discuss-form form, label { /*кнопка*/
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    flex: 1 1 45%;
+}
+.discuss-form .button-submit {
+    max-width: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+}
+
+/*-------Application Development Stages-----------*/
+.app-development-stages {
+    background-color: #FFFFFF;
+    padding: 80px 0;
+}
+.app-development-stages h2 {
+    font-size: 38px;
+    font-weight: 750;
+    margin: 0 0 48px 0;
+}
+.stages-list { /*колонки*/
+    display: grid;
+    grid-template-columns: repeat(2, 400px);
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    justify-content: space-between;
+    gap: 24px 32px;
+}
+.stages-list article { /*карточки 1-6*/
+    position: relative;
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+.stage-number { /*картинки номеров*/
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 214px;
+}
+.stage_heading { /*заголовок карточки*/
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+
+
+/*------Блок Our team------*/
+.our-team {
+  padding: 80px 0;
+  background-color: #f3f3f3;
+}
+.our-team .split-block {
+  display: grid;
+  gap: 30px 60px;
+  align-items: center;
+}
+/* Оба текстовых блока ставим в левую колонку */
+.our-team .split-block > div:not(.group) {
+  grid-column: 1;
+  max-width: 500px;
+}
+.our-team h2 {
+  font-size: 38px;
+  margin: 0 0 20px 0;
+}
+.our-team p {
+  font-size: 16px;
+  color: #5e5e5e;
+  margin: 0;
+}
+.our-team .group {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.our-team .group img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 5px 5px rgba(0, 0, 0, 0.15);
+}
+.our-team .stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.our-team .stats strong {
+  display: flex;
+  flex-direction: column;
+  font-size: 46px;
+}
+.our-team .stats small {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 250;
+  color: #5e5e5e;
+}
+
+
+
+/*------Мейн с книгойц------*/
+.book-section {
+  background: #3264ee;
+  padding: 80px 0;
+  color: #FFFFFF;
+}
+.book-section .split-block {
+  display: grid;
+  gap: 32px 60px;
+  align-items: center;
+}
+.book-section h2 {
+  font-size: 38px;
+  margin: 0;
+}
+.book-section .book-form {
+  grid-column: 1;
+  grid-row: 2;
+  background: #FFFFFF;
+  color: #646464;
+  border-radius: 15px;
+  padding: 36px 40px;
+  box-shadow: 0 5px 5px rgba(0, 0, 0, 0.15);
+  
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 32px;
+}
+
+.book-section .book-form label {
+  display: flex;
+  flex-direction: column;
+}
+
+/*grid-column указывает, 
+сколько колонок должен занять элемент в грид-контейнере*/
+.book-section .book-form label:nth-child(3) {
+  grid-column: 1 / -1; 
+}
+
+.book-section .book-form input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 8px 0;
+  font-size: 16px;
+  outline: none;
+  background: transparent;
+}
+.book-section .book-form button {
+  grid-column: 2;
+  justify-self: end;
+  background-color: #3264ee;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 24px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.book-section .book-form button:hover {
+  background-color: #3264ee;
+}
+.book-section .split-block > img {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  justify-self: center;
+  width: 100%;
+  max-width: 344px;
+  height: auto;
+  object-fit: contain;
+}
+
+
+
+/*------------------FAQ блок--------------------*/
+.faq-container{
+    padding: 20px;
+    background: #FFFFFF;
+}
+.faq-title {
+    font-size: 36px;
+    font-weight: 750;
+    margin-bottom: 40px;
+}
+.faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+.faq-column {
+    display: flex;
+    flex-direction: column;
+}
+.faq-item {
+    border-top: 1px solid #E5E7EB;
+    border-bottom: 1px solid #E5E7EB;
+}
+.faq-question {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 0;
+    font-size: 18px;
+    font-weight: 750;
+    cursor: pointer;
+}
+.faq-icon { /* Иконка плюса / крестика */
+position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.faq-icon::before,
+.faq-icon::after {
+    content: "";
+    position: absolute;
+    background-color: #3B82F6; /* синий акцент как на макете */
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+.faq-icon::before {
+    top: 23px;
+    left: 16px;
+    width: 16px;
+    height: 2px;
+}
+.faq-icon::after {
+    top: 16px;
+    left: 23px;
+    width: 2px;
+    height: 16px;
+}
+.faq-item[open] .faq-icon::before,
+.faq-item[open] .faq-icon::after {
+    transform: rotate(45deg);
+    background-color: #858585;
+}
+.faq-answer {
+    padding-bottom: 24px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #374151;
+}
+.faq-answer p + p {
+    margin-top: 16px;
+}
+
+
 
 /*-----------ПОДВАЛ----------*/
 footer{
-    background: #0f182c;
-    border-radius: 15px;
-    /* margin-top: auto; */
-    /* margin: 40px; отступы вертикальные и горизонтальные */
-    padding: 30px 40px; /*расширение рамки подвала*/
-
-    position: relative;
-    z-index: 10;
+    background-color: #FFFFFF;
+    padding: 30px 40px; /*отступы рамки подвала внутрь*/
 }
 .footer-division{
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
+    background: #0f182c;
+    border-radius: 15px;
     color: #FFFFFF; /*ВЕСЬ текст - белый*/
 }
 .footer-division h2 { /*Надпись IT WEBSITE в подвале*/
@@ -185,17 +743,14 @@ footer{
     text-align: center;
     margin-bottom: 50px;
 }
-
 .footer-phone-number, .footer-email, .footer-adress,
 .footer-requests { /*Значки в подвале и текст к ним*/
     color: #838282;
 }
-
 .footer-division a { /*Текст ссылок*/
     text-decoration: none;
     color: white;
 }
-
 .footer-quote {
     display: flex;
     align-items: center;
@@ -206,40 +761,6 @@ footer{
 }
 
 
-/*ДВИЖ.КАРТИНКИ*/
-.screens {
-    top: -350px;
-    right: -20px;
-    display: flex;
-    rotate: calc(-12deg);
-    position: absolute;
-    z-index: 1;
-}
-
-/* .screens img {
-    height: fit-content;
-} */
-
-/* Первая картинка едет вверх и обратно */
-.screens img:first-child {
-    width: 340px; 
-    animation: moveUp 5s ease-in-out infinite alternate;
-}
-/* Вторая картинка едет вниз и обратно */
-.screens img:last-child {
-    width: 200px; 
-    animation: moveDown 5s ease-in-out infinite alternate;
-}
-
-@keyframes moveUp {
-    from { transform: translateY(0); }
-    to { transform: translateY(-10%); }
-}
-
-@keyframes moveDown {
-    from { transform: translateY(-10%); }
-    to { transform: translateY(0); }
-}
 
 
 
@@ -248,65 +769,152 @@ footer{
 
 
 
-
-
-/*Брейкпоинты*/
+/*---------------Брейкпоинты---------*/ 
 @media (max-width: 1024px) {
     .screens {
         opacity: 0.3;
         right: -80px;
     }
+
+    .full-development-cylce .container,
+    .projects-i-teka .case_block {
+        gap: 32px;
+    }
+
+    .stages-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .our-team .split-block,
+    .book-section .split-block {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .our-team .split-block > div:not(.group),
+    .our-team .group,
+    .book-section h2,
+    .book-section .book-form,
+    .book-section .split-block > img {
+        grid-column: 1;
+        grid-row: auto;
+        max-width: 100%;
+    }
+
+    .book-section .split-block > img {
+        order: 1;
+        max-width: 240px;
+    }
+
+    .book-section .book-form {
+        order: 2;
+    }
 }
 
 @media (max-width: 768px) {
-    .page-wrapper {
-        padding: 15px;
-    }
-    header {
+    .header {
         top: 10px;
         padding: 15px;
         margin-bottom: 20px;
     }
-    .header-division {
+
+    .header-division,
+    .leave-contacts-form form,
+    .discuss-project .container,
+    .footer-division {
         flex-direction: column;
-        gap: 10px;
+        align-items: stretch;
+        gap: 16px;
     }
+
     .header-division nav ul,
     .header-contacts {
         flex-wrap: wrap;
         justify-content: center;
     }
-    .main-division {
-        max-width: 100%;
-    }
+
     .screens {
         display: none;
     }
-    .leave-contacts-form form {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 15px;
+
+    .main-division {
+        margin: 20px 0;
     }
-    footer {
-        padding: 20px;
+
+    .button-submit,
+    .discuss-text {
+        max-width: 100%;
     }
+
+    section {
+        padding: 50px 0;
+    }
+
+    h2, .faq-title {
+        font-size: 28px;
+        margin-bottom: 24px;
+    }
+
+    .full-development-cylce .container,
+    .projects-i-teka .case_block,
+    .stages-list,
+    .book-section .book-form,
+    .faq-grid {
+        grid-template-columns: 1fr;
+        grid-auto-flow: row;
+        gap: 24px;
+    }
+
+    .full-development-cylce .nav_block,
+    .book-section .book-form button {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: stretch;
+    }
+
+    .industry_list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-i-teka .case_block > img {
+        order: -1;
+        max-width: 100%;
+    }
+
+    .projects-i-teka .case_tabs .more_projects_btn {
+        margin-left: 0;
+    }
+
+    .discuss-form,
+    .book-section .book-form,
     .footer-division {
-        flex-direction: column;
+        padding: 24px;
         text-align: center;
-        gap: 20px;
     }
 }
+
 @media (max-width: 425px) {
-    header,
-    .main-division,
-    footer {
-        margin: 8px;
+    .container {
+        width: calc(100% - 24px);
     }
-    .about-company h1,
-    .about-company h2 {
+
+    h1, h2, .faq-title {
         font-size: 24px;
     }
-    .leave-contacts-form h2 {
-        font-size: 24px;
+
+    .industry_list {
+        grid-template-columns: 1fr;
+    }
+
+    .discuss-form label {
+        flex: 1 1 100%;
+    }
+
+    .stages-list article {
+        padding: 20px;
+    }
+
+    .stage_content p {
+        max-width: 100%;
     }
 }
