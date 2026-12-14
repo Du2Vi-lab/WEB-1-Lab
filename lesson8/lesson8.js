@@ -71,15 +71,11 @@ function spinWords(string)
 {
     const res = [];
 
-    // Разрезаем строку на массив отдельных слов по пробелу (' ')
     const words = string.split(' ');
     for (let i = 0; i < words.length; i++) 
     {   
         if (words[i].length >= 5) 
         {
-            // 1. split('') — разбиваем слово на массив букв: ['П','р','и','в','е','т']
-            // 2. reverse() — переворачиваем массив задом наперед: ['т','е','в','и','р','П']
-            // 3. join('') — склеиваем буквы обратно в слово: 'тевирП'
             res.push(words[i].split('').reverse().join(''));
         } 
         else res.push(words[i]);
@@ -113,7 +109,6 @@ function task4(nums, target)
     {
         for(let j = i+1; j < nums.length; j++)
         {
-            // Проверяем, равна ли сумма этих двух чисел искомому target
             if(nums[i]+nums[j] === target) return [i,j];
         }
     }
